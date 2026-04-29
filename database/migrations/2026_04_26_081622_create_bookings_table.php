@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email');
+            $table->unsignedBigInteger('customer_id');
+            $table->unsignedBigInteger('vehicle_id');
             $table->date('booking_date');
-            $table->string('service_type');
-            $table->text('notes')->nullable();
+            $table->string('type');
+            $table->string('status')->default('pending_payment');
             $table->timestamps();
         });
     }

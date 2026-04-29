@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Booking extends Model
 {
     protected $fillable = [
-        'name',
-        'email',
+        'customer_id',
+        'vehicle_id',
         'booking_date',
-        'service_type',
-        'notes'
+        'type',
+        'status',
     ];
 }

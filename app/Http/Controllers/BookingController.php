@@ -15,18 +15,24 @@ class BookingController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required',
-            'email' => 'required|email',
+            'customer_id' => 'required|integer',
+            'vehicle_id' => 'required|integer',
             'booking_date' => 'required|date',
-            'service_type' => 'required',
+            'type' => 'required|string',
         ]);
 
-        $booking = Booking::create($validated);
+        $booking = Booking::create([
+            'customer_id' => $validated['customer_id'],
+            'vehicle_id' => $validated['vehicle_id'],
+            'booking_date' => $validated['booking_date'],
+            'type' => $validated['type'],
+            'status' => 'pending_payment',
+        ]);
 
         return response()->json([
-            'message' => 'Booking berhasil',
+            'message' => 'Booking berhasil dibuat',
             'data' => $booking
-        ]);
+        ], 201);
     }
 
     public function show($id)
